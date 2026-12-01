@@ -1,11 +1,8 @@
 #!/bin/sh
-mkdir -p /dev/pts
 mount -t sysfs none /sys
-mount -t tmpfs mdev /dev
 mount -t debugfs none /sys/kernel/debug/
 mdev -s
 mkdir -p /var/lock
-mount -t devpts devpts /dev/pts
 ulimit -c unlimited
 
 echo 4 > /sys/class/gpio/export
